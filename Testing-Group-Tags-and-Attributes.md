@@ -109,3 +109,8 @@ which places in the calling signature.
 		 nMin,nMax,eps,full,labelFull,digitFull,fname,
 		 cRange,conc_check" />`
 
+- **_method_** a module.subroutine that should be executed before the method being tested.
+- **_paramlist_** a comma-separated list of variables in the calling program's context in
+the order that they should be passed to the subroutine call.
+- **_terminate_** if "true", the framework will not follow the dependency chain of the
+subroutine to determine if it has any pre-req or variable specifications for it to run correctly.
