@@ -16,3 +16,26 @@ Once those steps have been completed, you can run the unit testing script locate
 ## Overview
 
 The python package `fortpy.testing` allows unit tests to be dynamically generated using XML tags that decorate a subroutine or function. This document outlines the various XML tags and attributes available and how they change the behavior of the test generation and execution.
+
+### Steps Performed to Generate a Test
+
+Whenever the unit testing framework runs, it performs the following in order:
+
+- Parse all modules in the specified directory as well as any dependencies of those modules.
+- Look through all the XML doctags to find testing groups.
+- If a testing group was found, complete the steps in the next list; otherwise do nothing.
+
+For each module method that has a testing group:
+
+- Create a folder for the module.method.
+- Examine the code files that the subroutine or function needs to compile and see which have been modified.
+- Copy any new/modified files across to the folder.
+- Generate a `tester.f90` fortran program.
+- Generate a Makefile for the program with the module in the correct order for dependencies.
+- Compile the program; if it compiles run all tests specified in the testing group.
+
+When the fortran program is generated, the framework determines which variables are needed and
+initializes them based on the directives in the testing group. Any executable dependencies
+(i.e. methods that need to be run before the one being tested) are executed in the correct order.
+Results of comparing the output files to the model output files are saved to a `filename.results`
+file in the test directory.
