@@ -66,4 +66,7 @@ a `<parameter>` tag of a method. See the XML Documentation Page for full paramet
 - **_random_** specifies that for unit-testing purposes, the value of the auto-generated variable for this parameter should be random. For a multi-dimensional variable, random values are assigned to each element in the array. If a _range_ is specified, all the random values will fall within the range.
 - **_regular_** when "true", the framework will automatically create a variable of the same name and type in the calling program's context. If _random_ is not specified, the value will need to be initialized manually using a _prereq_ or _instance_ tag. If multiple methods define a regular variable with the same name, the framework will croak if they are not of the same type with the same modifiers. In that case, either _terminate_ the pre-req chain or remove the _regular_ from one of the parameters.
 
+When the documentation refers to auto-matching, it means the auto-generation of variables
+based on the name and type of the `<parameter>` that had the _regular_ attribute.
 
+**NOTE:** the _range_ and _random_ attributes haven't been implemented yet.
