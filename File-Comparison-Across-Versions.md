@@ -1,0 +1,76 @@
+# FORTPY: File Comparison
+
+Part of the unit testing framework's task is to compare the output of the executable that it generates
+with some "model" output files that are known to have the right answer. A problem arises in that code
+changes over time. As improvements or new features are added, the output files change and a simple
+**diff** comparison between them can't tell if they are actually related. When new functionality
+is added, we still expect the methods to be able to reproduce old results (if those results were
+actually true). With minor modifications to the fortran code, the framework will be enabled to compare
+output files from different file versions.
+
+## Output Templates
+
+An output file template is an XML file that specifies the structure of output files and which
+parts of output files are common between versions of the same file. The naming convention is
+to use the name of the output file and append a ".xml" to the end; e.g. _structs.out_ becomes
+_structs.out.xml_. The framework assumes that the directory which holds all the templates
+is stored in a folder called "templates" within the code folder. If that is not the case, you
+should specify a custom folder as a argument to the unit testing script.
+
+An output template has four sections: `<preamble>`, `<body>`, `<outcomes>` and `<comparisons>`.
+
+The preamble of an output file refers to those entries in the file that are not repeated for each
+element of an output set. For example, an output file may have a collection of structures with the
+first line in the file specifying how many there are. In that case, the line describing how many
+there are is part of the preamble. The individual structures would form the body. The body, then,
+is a template of a single element that is repeated many times within the output.
+
+The outcomes section specifies which entries can be ignored because they are not relevant to 
+the content (e.g. uncommented text entries that describe data).
+
+The comparison section defines how individual elements in the output file should be compared. For
+example, if there is inherent randomness in a result, a tolerance can be specified and as long
+as the corresponding entries are "close enough", the comparison would be successful.
+
+Each of these sections in the output file is covered in detail in the sections below. Here is an
+example of a [complete output template](https://github.com/rosenbrockc/fortpy/tree/master/docs/code/mcsimanneal.out.xml) for multiple versions of a standard output file.
+
+## `<preamble>` Section
+
+**_versions_** is the only attribute on the `<preamble>` tag; it specifies
+which versions are represented by its contents. Although this could easily be ascertained by
+enumerating all the children and then looking for unique versions, it is just as easy to put
+it as an attribute.
+
+The preamble section can have two types of children, `<line>` and `<lines>`. Most
+of their attributes are common. We will treat those first:
+
+- **_id_** a name to give the value extracted for this line in the output file.
+- **_names_** specifies a list of names to assign to elements in the line.
+If a list of consecutive elements should be treated as a vector, specify a name followed by "*n"
+where _n_ is the number of consecutive elements to take into the list. The total number
+of elements specified in names (with *n) should equal the total number of values. If there are
+fewer names than values, all remaining values are saved in the last name.
+- **_type_** a comma-separated list of data types that appear in the line and
+the order in which they appear. For example, "1 3 5 0.0005 10 10" would be "int, float, int".
+- **_values_** the number of values of each _type_ to read. In the
+preceding example, values would be "3, 1, 2" meaning read 3 ints, 1 float and then 2 ints. If
+there are a variable number of items in the line, use "*". When "*" is used, __all__ the
+remaining items on the line are extracted using the type associated with "*" in the list.
+There needs to be a one-to-one correspondence between _type_ and _values_.
+- **_versions_** specifies which output file versions have this line.
+- **_store_** instructs the framework to make a value from the line available
+globally to any **<lines>_ that appear after it. The format is `name=$` where `$` represents
+the list of values extracted from the line. The expression on the RHS of "=" can be any valid
+python expression. It will be evaluated using `eval()` after replacing all `$` with the
+name of the list containing the values; e.g. `nclusters=\$[0]-1` will take the first value
+of the line, subtract 1 and store it in a variable called "nclusters" for use by other `<lines>`.
+
+When _store_ appears in the `<preamble>` the values it stores are available to
+any `<lines>` in the preamble and `<body>`. When it appears on a `<line>`
+inside the body, its values are only available to lines within the _same_, current,
+body element iteration.
+
+The following attributes only appear in `<lines>`. The lines tag is almost identical
+to `<line>` except that it repeats _count_ times. The alternative would be to
+have _count_ identical `<line>` elements in a row in the template.
