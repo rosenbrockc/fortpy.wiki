@@ -17,6 +17,11 @@ Once those steps have been completed, you can run the unit testing script locate
 
 The python package `fortpy.testing` allows unit tests to be dynamically generated using XML tags that decorate a subroutine or function. This document outlines the various XML tags and attributes available and how they change the behavior of the test generation and execution.
 
+Other more specific documentation for unit testing is at:
+
+- [Testing Group Tags and Attributes](https://github.com/rosenbrockc/fortpy/wiki/Testing-Group-Tags-and-Attributes)
+- [File Comparison Across Versions](https://github.com/rosenbrockc/fortpy/wiki/File-Comparison-Across-Versions)
+
 ### Steps Performed to Generate a Test
 
 Whenever the unit testing framework runs, it performs the following in order:
