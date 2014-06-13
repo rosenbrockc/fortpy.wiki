@@ -105,3 +105,21 @@ attribute.
 
 **_id_** specifies the id of a line whose values should not be used in computing
 the percentage match between files.
+
+## `<comparisons>` Section
+
+As mentioned above, the comparisons section defines how specific line values are compared.
+The children of `<comparisons>` are `<compare>` elements. Comparisons are
+always used by the framework: if no comparisons section is specified, it generates one with
+the default _operator_ of "equals" for all lines and line.name combinations.
+
+- **_id_** specifies the line id or id.name pair that the comparison will be applied to.
+- **_operator_** can either be "equals" or "finite". If the operator is finite, a _tolerance_ formula can be applied to the values when determining whether they should be considered equal.
+- **_tolerance_** a formula to use when comparing the elements specified by _id_. The `$` represents the dictionary of named values compiled for the line if its _names_ attribute was specified. Only named values can be compared with finite tolerance comparisons.
+
+## Built-in Comparison Templates
+
+Fortpy ships with some default templates for comparing straight-forward files.
+
+[integer.xml](https://github.com/rosenbrockc/fortpy/tree/master/docs/code/integer.xml) compares single integers, vectors and 2-D arrays.
+[float.xml](https://github.com/rosenbrockc/fortpy/tree/master/docs/code/float.xml) compares single floats, vectors and 2-D arrays.
