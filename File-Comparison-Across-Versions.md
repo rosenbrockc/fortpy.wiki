@@ -74,3 +74,34 @@ body element iteration.
 The following attributes only appear in `<lines>`. The lines tag is almost identical
 to `<line>` except that it repeats _count_ times. The alternative would be to
 have _count_ identical `<line>` elements in a row in the template.
+
+## `<body>` Section
+
+The body is also composed of `<line>` and `<lines>` elements that have identical
+functionality. The difference between `<body>` and `<preamble>` is that the body
+definitions are repeated until a stop condition is met. In other words, the preamble is stepped
+through exactly once and each line in the preamble is matched with the corresponding line in
+the output file. When the body is processed, its definitions are stepped through repeatedly
+until the stop condition is met. Each time the body template is processed, it creates a body
+"block".
+
+The body has extra attributes to define how it repeats and how to match the sets of values
+that it parses:
+
+- **_count_** for a finite stop condition, specifies how many times to repeat
+the body template.
+- **_key_** if elements of the body appear in a different order between versions
+of files, a key can be specified on which to compare body blocks. The key is an id.name combination
+from a `<line>` whose value will be used to match up body blocks.
+- **_stop_** specifies when the body will stop iterating. Possible values are
+"finite" or "EOF". When finite is specified, the body will repeat exactly _count_ times.
+When "EOF" is specified, the body will keep repeating until it runs out of lines to interpret.
+
+## `<outcomes>` Section
+
+The main purpose of an outcomes section is to describe how line values affect the outcome of
+a file comparison. Its children are `<ignore>` elements, each of which has a single
+attribute.
+
+**_id_** specifies the id of a line whose values should not be used in computing
+the percentage match between files.
