@@ -121,5 +121,5 @@ the default _operator_ of "equals" for all lines and line.name combinations.
 
 Fortpy ships with some default templates for comparing straight-forward files.
 
-[integer.xml](https://github.com/rosenbrockc/fortpy/tree/master/docs/code/integer.xml) compares single integers, vectors and 2-D arrays.
-[float.xml](https://github.com/rosenbrockc/fortpy/tree/master/docs/code/float.xml) compares single floats, vectors and 2-D arrays.
+- [integer.xml](https://github.com/rosenbrockc/fortpy/tree/master/docs/code/integer.xml) compares single integers, vectors and 2-D arrays.
+- [float.xml](https://github.com/rosenbrockc/fortpy/tree/master/docs/code/float.xml) compares single floats, vectors and 2-D arrays.
