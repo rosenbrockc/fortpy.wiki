@@ -4,6 +4,17 @@ Fortpy's XML Documentation standard allows code elements like subroutines, funct
 
 Adding XML documentation to the code has an immediate payoff while you code. As soon as you have documented a code element, you get real-time support any time you reference it. One of the barriers to good scientific programming is that we often believe that the first draft of a program will never be seen or used by anyone else. We assume that we will document it later if it ever becomes useful to others. However, two months later we might not even remember the specifics of the various code elements, their call signatures and the exact format that certain parameters are supposed to be in. Adding the XML tags when the code is written ensures that all the necessary details are permanently available to you and anyone else who uses the code in the future. Once you start benefitting from the real-time code support, you will likely become addicted and it won't be such a drag to document your code properly.
 
+## Decorating vs. Body Documentation
+
+You can place the XML documentation for each code element in one of two places:
+
+1. in a block of documentation that ends in the line immediately preceding the code element's signature. This is called "decorating" documentation.
+2. in the body of the code element between the signature and the end token (the end token has the form `end subroutine` or `end function`).
+
+**IMPORTANT: ** XML documentation is processed in BLOCKS. A block is a set of continuous documentation lines which all start with `\s*!!`. By "continuous", we mean that there are no sets of double line breaks (i.e. "\n\n") anywhere in the code block. Whenever a "\n\n" is encountered, it is interpreted as terminating a documentation block.
+
+For decorating documentation, 
+
 ## External XML Files
 
 Some subroutines or functions sometimes have parameter lists with more than 10 arguments. Adding the documentation for all of these directly in the code file can make for a really long file! Fortpy supports the inclusion of external XML files for specifying additional documentation for code elements.
