@@ -28,25 +28,35 @@ These decorators can _also_ be applied to _embedded_ types, subroutines and func
 - `<errors>`: summarize common problems encountered with the code element and their resolutions. Although it may seem really obvious what errors could be raised if you are familiar with the code, remember that someone who doesn't know the code will might still use the method and would appreciate such a summary. This is especially true when a high-level method has a stack that runs 6 or 7 methods deep and one of those deeper methods commonly causes problems when the high-level one gets called.
 - `<revision>`:
 
-### `<subroutine>` and `<function>` Tags
+### `module` and `type` Tags
+
+These XML tags are found only in the _body_ of the code element.
+
+- `<member>`: describes a variable that belongs to the module or user-defined type.
+
+### `subroutine` and `function` Tags
 
 These XML tags can either decorate the code element (i.e. be entered on a block of XML documentation immediately preceding the code element's signature), or be situated within the body of the code element (i.e. between the signature and the end token).
 
-- `<parameter>`:
-- `<member>`:
-- `<local>`:
-- `<dimension>`:
+- `<parameter>`: describes one of the parameters in the call signature of the method. Parameter documentation can appear in any order above the method (i.e. doesn't need to be in the same order as the call signature).
+- `<local>`: describes a variable local to the method that cannot be accessed from any other code elements outside of the subroutine or function.
+
+### `<dimension>` Tag
+
+Is a child tag of either `<parameter>`, `<member>` or `<local>`.
+
+- `<dimension>`: describes the type and contents of array indices in specific dimensions. For example, we might document that the rows in an array represent each independent measurement taken in a certain experiment.
 
 ### Unit Testing Tags
 
-These should be found within a `<group>` tag that has `purpose="testing"` in order to have any value. See the [unit testing documentation](https://github.com/rosenbrockc/fortpy/wiki/Unit-Testing-Package) for a full explanation of these tags.
+These should be found within a `<group>` tag that has `purpose="testing"` in order to have any value. See the [unit testing documentation](https://github.com/rosenbrockc/fortpy/wiki/Unit-Testing-Package) for a full explanation of these tags. For these tags, "target" refers to the method being tested by the unit testing framework.
 
-- `<prereq>`:
-- `<instance>`:
-- `<outcome>`:
-- `<mapping>`:
-- `<run>`:
-- `<global>`:
+- `<prereq>`: describes a method to run before the target can be tested.
+- `<instance>`: describes a variable that needs to have its value changed by direct assignment or by calling another function to return a value.
+- `<outcome>`: describes sets of tests to run to verify that the target generates the correct results.
+- `<mapping>`: tells the framework which variables to use during auto-matching of parameter names.
+- `<run>`: describes constraints on the expected run time.
+- `<global>`: describes a variable that needs to be initialized for use by one or more of the methods that will be called.
 
 ### `<group>` Tag
 
