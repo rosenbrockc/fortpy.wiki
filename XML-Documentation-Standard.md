@@ -13,7 +13,9 @@ You can place the XML documentation for each code element in one of two places:
 
 **IMPORTANT: ** XML documentation is processed in BLOCKS. A block is a set of continuous documentation lines which all start with `\s*!!`. By "continuous", we mean that there are no sets of double line breaks (i.e. "\n\n") anywhere in the code block. Whenever a "\n\n" is encountered, it is interpreted as terminating a documentation block.
 
-For decorating documentation, 
+For decorating documentation, the last line of the documentation block **must** be immediately before the signature of the code element that it decorates. If there is a blank line in between, the documentation will be interpreted as belonging to the _body_ of the parent code element.
+
+For body documentation blocks, the documentation can appear anywhere inside the body of the code element and the tags can appear in any order. That said, it is usually useful to keep the documentation close to the members they describe. **NOTE**: when methods or types are embedded in a subroutine, their documentation blocks are _decorators_. Although they appear in the body of the parent subroutine, they must appear immediately before the signature of the method or type in order to be applied correctly.
 
 ## External XML Files
 
@@ -37,7 +39,7 @@ These decorators can _also_ be applied to _embedded_ types, subroutines and func
 - `<usage>`: gives an _example_ of how to use the code element to perform some task.
 - `<comments>`: gives additional information related to quirks in using the element or other special considerations that are easy to forget after a few months.
 - `<errors>`: summarize common problems encountered with the code element and their resolutions. Although it may seem really obvious what errors could be raised if you are familiar with the code, remember that someone who doesn't know the code will might still use the method and would appreciate such a summary. This is especially true when a high-level method has a stack that runs 6 or 7 methods deep and one of those deeper methods commonly causes problems when the high-level one gets called.
-- `<revision>`:
+- `<revision>`: when a major edit is made to a method or type you can include a revision tag to describe the change and why it was made.
 
 ### `module` and `type` Tags
 
@@ -76,3 +78,7 @@ The `<group>` tag performs a special function as a logical separator/grouper of 
 Groups can be nested to an arbitrary depth.
 
 - `<group>`: surrounds sets of _any other_  special documentation tags to declare them as a logical group.
+
+## Extensibility
+
+One of the primary motivations for using XML for the documentation is that developers can create their own tags and attributes for documenting their code. Although not yet available, the `config.xml` file will soon have an `<isense>` section that allows the real-time code support to be tailored specifically to the developers needs. By specifying tags and attributes to include in the tooltip, they can include custom tags that they created in the real-time documentation.
