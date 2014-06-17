@@ -38,7 +38,7 @@ These decorators can _also_ be applied to _embedded_ types, subroutines and func
 - `<summary>`: summarizes why the code element exists and what it can accomplish.
 - `<usage>`: gives an _example_ of how to use the code element to perform some task.
 - `<comments>`: gives additional information related to quirks in using the element or other special considerations that are easy to forget after a few months.
-- `<errors>`: summarize common problems encountered with the code element and their resolutions. Although it may seem really obvious what errors could be raised if you are familiar with the code, remember that someone who doesn't know the code will might still use the method and would appreciate such a summary. This is especially true when a high-level method has a stack that runs 6 or 7 methods deep and one of those deeper methods commonly causes problems when the high-level one gets called.
+- `<errors>`: summarize common problems encountered with the code element and their resolutions. Although it may seem really obvious what errors could be raised if you are familiar with the code, remember that someone who doesn't know the code will might still use the method and would appreciate such a summary. This is especially true when a high-level method has a stack that runs 6 or 7 methods deep and one of those deeper methods commonly causes problems when the high-level one gets called. If multiple errors are possible, you can nest each one in an `<error>` child tag.
 - `<revision>`: when a major edit is made to a method or type you can include a revision tag to describe the change and why it was made. Attributes:
     - *date*: the date on which the revision was made.
     - *author*: the name or initials of the developer who made the change.
