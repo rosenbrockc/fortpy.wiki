@@ -39,30 +39,37 @@ These decorators can _also_ be applied to _embedded_ types, subroutines and func
 - `<usage>`: gives an _example_ of how to use the code element to perform some task.
 - `<comments>`: gives additional information related to quirks in using the element or other special considerations that are easy to forget after a few months.
 - `<errors>`: summarize common problems encountered with the code element and their resolutions. Although it may seem really obvious what errors could be raised if you are familiar with the code, remember that someone who doesn't know the code will might still use the method and would appreciate such a summary. This is especially true when a high-level method has a stack that runs 6 or 7 methods deep and one of those deeper methods commonly causes problems when the high-level one gets called.
-- `<revision>`: when a major edit is made to a method or type you can include a revision tag to describe the change and why it was made.
+- `<revision>`: when a major edit is made to a method or type you can include a revision tag to describe the change and why it was made. Attributes:
+    - *date*: the date on which the revision was made.
+    - *author*: the name or initials of the developer who made the change.
 
 ### `module` and `type` Tags
 
 These XML tags are found only in the _body_ of the code element.
 
-- `<member>`: describes a variable that belongs to the module or user-defined type.
+- `<member>`: describes a variable that belongs to the module or user-defined type. Attributes:
+    - *name*: the symbol of the variable that the member documentation applies to.
 
 ### `subroutine` and `function` Tags
 
 These XML tags can either decorate the code element (i.e. be entered on a block of XML documentation immediately preceding the code element's signature), or be situated within the body of the code element (i.e. between the signature and the end token).
 
-- `<parameter>`: describes one of the parameters in the call signature of the method. Parameter documentation can appear in any order above the method (i.e. doesn't need to be in the same order as the call signature).
-- `<local>`: describes a variable local to the method that cannot be accessed from any other code elements outside of the subroutine or function.
+- `<parameter>`: describes one of the parameters in the call signature of the method. Parameter documentation can appear in any order above the method (i.e. doesn't need to be in the same order as the call signature). Attributes:
+    - *name*: the symbol of the argument in the parameter list that this documentation applies to.
+- `<local>`: describes a variable local to the method that cannot be accessed from any other code elements outside of the subroutine or function. Attributes:
+    - *name*: the symbol of the variable that the member documentation applies to.
 
 ### `<dimension>` Tag
 
-Is a child tag of either `<parameter>`, `<member>` or `<local>`.
+Is a child tag of either `<parameter>`, `<member>` or `<local>`. **IMPORTANT**: when a dimension tag is nested inside of one of these tags, the summary can no longer appear as arbitrary text between the start and end tags. Instead, the summary should appear as an additional child tag `<summary>`.
 
-- `<dimension>`: describes the type and contents of array indices in specific dimensions. For example, we might document that the rows in an array represent each independent measurement taken in a certain experiment.
+- `<dimension>`: describes the type and contents of array indices in specific dimensions. For example, we might document that the rows in an array represent each independent measurement taken in a certain experiment. Attributes:
+    - *type*: either "row" or "column". Row only makes sense in 2D arrays. For 3+ dimensional arrays, use "column" and then specify the 'index' attribute.
+    - *index*: the one-based column index of the multi-dimensional array.
 
 ### Unit Testing Tags
 
-These should be found within a `<group>` tag that has `purpose="testing"` in order to have any value. See the [unit testing documentation](https://github.com/rosenbrockc/fortpy/wiki/Unit-Testing-Package) for a full explanation of these tags. For these tags, "target" refers to the method being tested by the unit testing framework.
+These should be found within a `<group>` tag that has `purpose="testing"` in order to have any value. See the [unit testing documentation](https://github.com/rosenbrockc/fortpy/wiki/Unit-Testing-Package) for a full explanation of these tags. For these tags, "target" refers to the method being tested by the unit testing framework. Since these tags have many attributes that are described in the unit testing documentation, we merely list them here for completeness.
 
 - `<prereq>`: describes a method to run before the target can be tested.
 - `<instance>`: describes a variable that needs to have its value changed by direct assignment or by calling another function to return a value.
@@ -77,7 +84,9 @@ The `<group>` tag performs a special function as a logical separator/grouper of 
 
 Groups can be nested to an arbitrary depth.
 
-- `<group>`: surrounds sets of _any other_  special documentation tags to declare them as a logical group.
+- `<group>`: surrounds sets of _any other_  special documentation tags to declare them as a logical group. Attributes:
+    - *name*: the identifier of the group. Serves no special purpose in the code except that it needs be unique within the element that it decorates or belongs to. Intended to be user-friendly and descriptive.
+    - *purpose*: currently, the only special purpose implemented in Fortpy is `purpose="testing"` which identifies the group as holding unit testing data.
 
 ## Extensibility
 
