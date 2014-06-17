@@ -40,3 +40,13 @@ The line tag translates an XML tag into a single line in the plain-text input fi
 
 ## `<group>` Tag
 
+An example of where the `<group>` tag is used is enumerating a list of items with the same structure. For example, imagine that you have four atoms in the unit cell of a crystal and you need to list them all in the input file. You could include a `<group name="atoms">` to contain a single `<line>` tag that describes how to translate an atom from the XML input file to the plain-text input file.
+
+When groups are used in the template, the corresponding structure in the XML input file is a tag with the group name that contains _nested_ child tags that all have a tag name corresponding to the _id_ attribute of the `<line>` tag in the group. To see how this works, compare the [struct_enum.xin.xml]() file with its template file [struct_enum.in.xml]().
+
+### Attributes
+
+- *name*: the name of the tag in the XML input file that is parent to the list of tags whose values will all be represented using the `<line>` tag in the group.
+- *versions*: the versions of the plain-text input file that this group appears in.
+- *repeat*: how many times to repeat the line definition on child nodes of the group tag in the XML input file. To repeat the definition for _all_ children of the group tag, use `repeat="*"`. For a finite, pre-defined number of child nodes, use an integer (e.g. `repeat="3"`).
+- *comment*: an optional comment to include in the plain-text file on the line immediately preceding the first item in the group that gets translated.
