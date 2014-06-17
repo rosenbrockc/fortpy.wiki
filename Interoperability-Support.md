@@ -21,4 +21,4 @@ The templates for output files are explained in great detail as part of the [uni
 
 ## Scripts for Converting Files
 
-You can convert input and output files to different formats using `./fortpy/scripts/convert.py`, a script included in the Fortpy distribution. The script uses the [argparse]() package for python for supporting command-line arguments. Since the arguments are documented well within the script, you can just call `./convert.py -h` to get a full help screen on how to use the script. You can also [peruse the script itself](https://github.com/rosenbrockc/fortpy/blob/master/fortpy/scripts/convert.py).
+You can convert input and output files to different formats using `./fortpy/scripts/convert.py`, a script included in the Fortpy distribution. The script uses the [argparse](https://docs.python.org/dev/library/argparse.html) package for python for supporting command-line arguments. Since the arguments are documented well within the script, you can just call `./convert.py -h` to get a full help screen on how to use the script. You can also [peruse the script itself](https://github.com/rosenbrockc/fortpy/blob/master/fortpy/scripts/convert.py).
