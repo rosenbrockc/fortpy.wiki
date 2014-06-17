@@ -9,7 +9,7 @@ Here we describe how to create an XML template file for using XML input files in
 
 ## Creating an XML Input Template
 
-For an example of a real-life XML input template, see [struct_enum.in.xml]().
+For an example of a real-life XML input template, see [struct_enum.in.xml](https://github.com/rosenbrockc/fortpy/blob/master/docs/code/struct_enum.in.xml).
 
 The root node in all XML input templates is `<fortpy mode="template" direction="input" versions="1,2">`. The _mode_ and _direction_ attributes are mandatory and should have the values of "template" and "input" respectively. The versions attribute is also necessary, and lists the number of file versions that this template file handles. Although you can tell the conversion scripts etc. to use specific template files, if you name the template file the same way as the input file (i.e. the plain-text file) and append a `.xml` on the end, Fortpy will automatically match it up to the input file for conversion.
 
@@ -42,7 +42,7 @@ The line tag translates an XML tag into a single line in the plain-text input fi
 
 An example of where the `<group>` tag is used is enumerating a list of items with the same structure. For example, imagine that you have four atoms in the unit cell of a crystal and you need to list them all in the input file. You could include a `<group name="atoms">` to contain a single `<line>` tag that describes how to translate an atom from the XML input file to the plain-text input file.
 
-When groups are used in the template, the corresponding structure in the XML input file is a tag with the group name that contains _nested_ child tags that all have a tag name corresponding to the _id_ attribute of the `<line>` tag in the group. To see how this works, compare the [struct_enum.xin.xml]() file with its template file [struct_enum.in.xml]().
+When groups are used in the template, the corresponding structure in the XML input file is a tag with the group name that contains _nested_ child tags that all have a tag name corresponding to the _id_ attribute of the `<line>` tag in the group. To see how this works, compare the [struct_enum.xin.xml](https://github.com/rosenbrockc/fortpy/blob/master/docs/code/struct_enum.xin.xml) file with its template file [struct_enum.in.xml](https://github.com/rosenbrockc/fortpy/blob/master/docs/code/struct_enum.in.xml).
 
 ### Attributes
 
