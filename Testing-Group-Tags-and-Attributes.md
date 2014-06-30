@@ -27,7 +27,8 @@ The instance tag allows the values of variables to be changed between calls to p
     </conditionals>
     <value identifier="bulkconstant" constant="'b'" />
     <value identifier="surfconstant" constant="'s'" />
-    <value identifier="filevalue" folder="./tests" file="variable.in" repeats="true" rename="othervar.in" />
+    <value identifier="filevalue" folder="./tests" file="variable.in" repeats="true" 
+           rename="othervar.in" />
     <value identifier="functionvalue" function="SIN(pi)" />
     <value identifier="embeddedmethod" embedded="embedded(params)" paramlist="a,b,c" 
            prereqs="true" />
@@ -65,7 +66,16 @@ All of the `<value>` tags have the following attributes in common:
 - **_identifier_** gives the value a unique name within its `<assignment>` block. Used by logical test tags or the main `<assignment>` tag to know how to assign the variable's value.
 - **_repeats_** can be either "true" or "false". When a test runs using constant-input mode, the call to the subroutine or function being unit-tested is repeated for each value in an input file. If _repeats_ is set to "true", it means that this variable assignment should take place each time the main unit-testing method is run. Otherwise, the value is only set once at the start of the program.
 
-- **_method_** for a derived type (i.e. fortran class) specifies the method within the type that should be executed. If the method requires parameters, they should be explicitly noted in call; e.g. `method="run(param1, param2)"`. The framework will determine if the method is a subroutine or function and call it appropriately.
+The other attributes mentioned in the usage scenarios above are described now:
+
+- **_constant_** represents a constant value such as a string or number to set the variable to. This attribute's value must be valid fortran code as it gets pasted directly into the *.f90 program file.
+- **_embedded_** for a derived type (i.e. fortran class) specifies the method within the type that should be executed. If the method requires parameters, they should be explicitly noted in the _paramlist_ attribute; otherwise, they are listed with the *same* names as coded call signature.
+- **_paramlist_** specifies the exact call signature to use when executing the _embedded_ method. Useful for cases when a `<global>` variable has a different name but can be used as one of the parameters.
+- **_prereqs_** can be either "true" or "false". When "true", the embedded method's XML documentation is examined for testing declarations. If any are found that the _embedded_ method depends on, they are run first in the correct order as if that method was being unit tested. *WARNING* when the pre-req chain is processed, if the names of the `<global>` variables or _regular_ parameters are different, they are treated as different variables. Make sure your naming is consistent so that the correct variables are passed to functions.
+- **_folder_** is used when the variable's value should be set from the contents of a file. This attribute specifies the folder path _relative to the code root_ where the _file_ will be found.
+- **_file_** the name of the source file in _folder_ to use for the variable's value. The file should contain only values. If the variable is a 2D array, the number of values in each row must be the same.
+- **_rename_** is used to change the name of the _file_ when it is copied to the execution directory.
+- **_function_** specifies the name *and* call list of a function to use for setting the value. The attribute's value must be valid Fortran code for the given context.
 
 ## `<mapping>` Tag
 
