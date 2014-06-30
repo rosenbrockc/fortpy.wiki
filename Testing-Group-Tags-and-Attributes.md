@@ -11,20 +11,61 @@ The global tag gives definition and initialization information for those variabl
 - **_default_** specifies the default value to assign to the variable as part of initialization. Can be the name of an existing variable or a valid fortran function. The contents of the attribute will be pasted directly into the program after the "=", e.g. `int i =[default]`. Any spaces etc. that need to appear after the equals should be in the attribute.
 - **_dimensions_** specifies that an array of the type should be defined. The number of elements in each dimension is specified separated by commas.
 - **_kind_** specifies the precision (kind) of int or real types, or the name of a derived type being defined.
-- **_modifiers_** lists definition modifiers that should appear after the type declaration. Possible values are: allocatable, pointer, etc. The dimension keyword should not appear here, rather the dimensions should be declared using _dimensions_.
+- **_modifiers_** lists definition modifiers that should appear after the type declaration. Possible values are: allocatable, pointer, optional etc. The dimension keyword should not appear here, rather the dimensions should be declared using _dimensions_.
 - **_name_** specifies the name to use when defining and referencing the variable within the program context. It should match the names of method parameters if auto-matching is used; otherwise the _paramlist_ attribute of pre-requisite calls, or `<mapping>` tags for the method being tested, should be used.
-- **_type_** specifies a valid fortran type for the variable. If the variable is a derived type, the fortran type should be "type" and the name of the derived type should appear in _kind_.
+- **_type_** specifies a valid fortran type for the variable. If the variable is a derived type, the fortran type should be `type` or `class` and the name of the derived type should appear in _kind_.
 
-## `<instance>` Tag
+## `<assignment>` Tag
 
-The instance tag allows the values of variables to be changed between calls to pre-requisite/dependency methods and the actual executable being tested. The variable's value can be changed via direct assignment or a call to one of its methods if it is a fortran class.
+The instance tag allows the values of variables to be changed between calls to pre-requisite/dependency methods and the actual executable being tested. The variable's value can be changed via direct assignment or a call to one of its methods if it is a fortran class. The following example would not be found in a real application, but shows all of the possible tags and attributes allowed inside of `<assignment>` tags.
 
-`<instance name="platTyp" conditionals="LatDim==3:'b'|LatDim==2:'s'" />`
+```xml
+  <assignment name="platTyp" value="identifier" allocate="true">
+    <conditionals>
+      <if condition="LatDim==3" value="bulkconstant" />
+      <elseif condition="LatDim==2" value="surfconstant" />
+    </conditionals>
+    <value identifier="bulkconstant" constant="'b'" />
+    <value identifier="surfconstant" constant="'s'" />
+    <value identifier="filevalue" folder="./tests" file="variable.in" repeats="true" rename="othervar.in" />
+    <value identifier="functionvalue" function="SIN(pi)" />
+    <value identifier="embeddedmethod" embedded="embedded(params)" paramlist="a,b,c" 
+           prereqs="true" />
+  </assignment>
+```
 
-- **_conditionals_** specifies a list of possible assignments to make based on certain logic tests. If the condition starts with else, it should appear last and will be treated as an else part of the if statement; otherwise, the statements are turned into "if" or "else if" statements based on the order in which they appear. Separate statements should be "|"-separated while the condition:assignment should be colon-separated; see the example.
+As you can see in the example, the `<assignment>` tag only has three possible attributes:
+
+- **_name_** |required| the name of the variable that needs to have its value changed.
+- **_value_** if the variable will have its value set directly (i.e. not with a `<conditional>` block), set _value_ to be the identifier of one of the nested `<value>` tags.
+- **_allocate_** is either "true" or "false". By default, a variable with modifier `allocatable` will be allocated by the framework as part of this `<assignment>`. If another subroutine or `<prereq>` will allocate the variable, set `allocate="false"` to prevent run-time reallocation errors.
+
+The rest of the information needed to set the variable's value is in a `<conditionals>` block or a `<value>` tag. A `<value>` tag is _always_ required when an assignment is made.
+
+### `<conditionals>` Block
+
+This XML element is parent to `<if>`, `<elseif>` or `<else>` tags that specify logical tests to perform and the value to set if the test is true. `<if>` and `<elseif>` require a _condition_ attribute to be set. All of them require a _value_ attribute.
+
+- **_condition_** should be valid fortran code that would be inserted as part of an `if` or `elseif` statement. The value of this attribute is pasted directly into the *.f90 file; it is *not* checked for consistency/accuracy.
+- **_value_** should be set to the value of the _identifier_ attribute from one of the `<value>` tags that appear in the same `<assignment>` group.
+
+The order that the `<if>`, `<elseif>` and `<else>` tags appear inside of the `<assignment>` tag is the _same order_ that they will be output in the *.f90 file.
+
+### `<value>` Tag
+
+The value tag specifies how Fortpy should assign the value to the variable instance. The value can be changed by:
+
+1. direct assignment to a constant; in this case use the _constant_ attribute.
+2. calling an embedded procedure in a derived type; for this case use _embedded_, _paramlist_ and _prereqs_ attributes.
+3. reading the value in from an external file; use _folder_, _file_ and _rename_ attributes.
+4. calling a function and assigning its return value to the variable; use the _function_ attribute.
+
+All of the `<value>` tags have the following attributes in common:
+
+- **_identifier_** gives the value a unique name within its `<assignment>` block. Used by logical test tags or the main `<assignment>` tag to know how to assign the variable's value.
+- **_repeats_** can be either "true" or "false". When a test runs using constant-input mode, the call to the subroutine or function being unit-tested is repeated for each value in an input file. If _repeats_ is set to "true", it means that this variable assignment should take place each time the main unit-testing method is run. Otherwise, the value is only set once at the start of the program.
+
 - **_method_** for a derived type (i.e. fortran class) specifies the method within the type that should be executed. If the method requires parameters, they should be explicitly noted in call; e.g. `method="run(param1, param2)"`. The framework will determine if the method is a subroutine or function and call it appropriately.
-- **_name_** the name of the variable that needs to have its value changed.
-- **_value_** an explicit value to assign to the variable. Can be any valid fortran code based on the context of the assignment.
 
 ## `<mapping>` Tag
 
