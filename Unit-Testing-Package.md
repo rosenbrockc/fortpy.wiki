@@ -35,7 +35,7 @@ For each module method that has a testing group:
 - Create a folder for the module.method.
 - Examine the code files that the subroutine or function needs to compile and see which have been modified.
 - Copy any new/modified files across to the folder.
-- Generate a `tester.f90` fortran program.
+- Generate a `[test name].f90` fortran program.
 - Generate a Makefile for the program with the module in the correct order for dependencies.
 - Compile the program; if it compiles run all tests specified in the testing group.
 
@@ -52,24 +52,21 @@ The heart of all unit testing is the `<group>` tag with attribute `purpose="test
 The following elements have meaning within the group tag. Each is described in its own section below.
 
 -  `<prereq>` specifies an executable dependency that needs to be run before the unit test will execute.
--  `<instance>` specifies that an instance of a variable needs to have its value changed or one of its methods run.
--  `<outcome>` specifies a set of execution tests to run and how to evaluate the results.
+-  `<assignment>` specifies that an instance of a variable needs to have its value changed or one of its methods run.
+-  `<test>` specifies a set of execution tests to run and how to evaluate the results.
 -  `<mapping>` changes the default matching of parameter names to local program variables.
 -  `<global>` specifies a custom variable that needs to be initialized in the fortran program for use by all the methods in the unit test.
 
-
-Because testing groups can become large and obstruct the readability of the code, the framework supports writing
-docstrings in a separate file that has the same name as the fortran code file, but an extension of xml instead
-of f90. See an [example of a testing group](https://github.com/rosenbrockc/fortpy/tree/master/docs/code/derivative_structure_generator.xml) and the [program it generates](https://github.com/rosenbrockc/fortpy/tree/master/docs/code/tester.f90).
+Because testing groups can become large and obstruct the readability of the code, the framework supports writing docstrings in a separate file that has the same name as the fortran code file, but an extension of xml instead of f90. See an [example of a testing group](https://github.com/rosenbrockc/fortpy/tree/master/docs/code/derivative_structure_generator.xml) and the [program it generates](https://github.com/rosenbrockc/fortpy/tree/master/docs/code/original.f90).
 
 ### Additional Parameter Attributes
 
 The unit testing framework gives meaning to these additional attributes when they appear on
-a `<parameter>` tag of a method. See the XML Documentation Page for full parameter attribute information.
+a `<parameter>` tag of a method. See the [XML Documentation Page](https://github.com/rosenbrockc/fortpy/wiki/XML-Documentation-Standard) for full parameter attribute information.
 
 - **_range_** specifies a list of min:max values of the same type as the parameter for each dimension. Right before the method is tested, auto-generated code loops through the variables values to make sure that each one falls within the range.
 - **_random_** specifies that for unit-testing purposes, the value of the auto-generated variable for this parameter should be random. For a multi-dimensional variable, random values are assigned to each element in the array. If a _range_ is specified, all the random values will fall within the range.
-- **_regular_** when "true", the framework will automatically create a variable of the same name and type in the calling program's context. If _random_ is not specified, the value will need to be initialized manually using a _prereq_ or _instance_ tag. If multiple methods define a regular variable with the same name, the framework will croak if they are not of the same type with the same modifiers. In that case, either _terminate_ the pre-req chain or remove the _regular_ from one of the parameters.
+- **_regular_** when "true", the framework will automatically create a variable of the same name and type in the calling program's context. If _random_ is not specified, the value will need to be initialized manually using a `<prereq>` or `<instance>` tag. If multiple methods define a regular variable with the same name, the framework will croak if they are not of the same type with the same modifiers. In that case, either _terminate_ the pre-req chain or remove the _regular_ from one of the parameters.
 
 When the documentation refers to auto-matching, it means the auto-generation of variables
 based on the name and type of the `<parameter>` that had the _regular_ attribute.
