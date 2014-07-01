@@ -159,21 +159,21 @@ A test will not perform any comparisons unless a `<target>` tag is specified. Th
 
 Often, before a method can be tested, many other methods need to be called to read input files, pre-process
 data etc. These methods can be specified in a `<prereq>` tag. **IMPORTANT!** the framework assumes
-that you have put the `<prereq>` and `<instance>` tags in the order that they need to be executed.
+that you have put the `<prereq>` and `<assignment>` tags in the order that they need to be executed.
 
 When a pre-req is specified, the framework will examine its testing groups to determine if it also has any
 pre-reqs specified. If it does, all of them are chained in the correct order so that they execute correctly.
 This also means that any auto-parameters specified by a pre-reqs testing group will be initialized
 automatically. If a parameter with the same name exists in multiple methods being executed, the framework
 assumes that they are the **same** variable. If this is not correct, the chaining should be prevented
-using the _terminate_ attribute on the pre-req. In that case, __all__ pre-reqs that are required
+using the _terminate_ attribute on the pre-req. In that case, _all_ pre-reqs that are required
 should be specified explicitly and _paramlist_ should be used to specify which variables go in
 which places in the calling signature.
 
-`<prereq method="io_utils.read_input" 
-        paramlist="title,LatDim,parLV,nDFull,dFull,k,equivalencies,
-		 nMin,nMax,eps,full,labelFull,digitFull,fname,
-		 cRange,conc_check" />`
+```xml
+  <prereq method="io_utils.read_input" terminate="true"
+          paramlist="title, LatDim, parLV, nDFull" />
+```
 
 - **_method_** a module.subroutine that should be executed before the method being tested.
 - **_paramlist_** a comma-separated list of variables in the calling program's context in
