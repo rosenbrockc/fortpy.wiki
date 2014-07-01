@@ -95,7 +95,8 @@ from the execution need to be tested for conformity. In cases where multiple tes
 setup, cases can be specified to ease implementation. You can specify multiple `<test>` tags in a single testing group.
 
 ```xml
-     <test identifier="original" description="Original enumerations tests of basic structures"
+     <test identifier="original" 
+           description="Original enumerations tests of basic structures"
            cases="001, 002, 003, 004, 005, 006" timed="true" >
 	<input folder="./tests" file="struct_enum.in.{}" rename="struct_enum.in" />
 	<output folder="./tests" file="struct_enum.out.{}" template="struct_enum.out.xml"
@@ -114,51 +115,27 @@ attributes of both `<input>` and `<output>` tags are formatted using each case v
 
 ### `<input>` Tag
 
+A test can have multiple input tags. Each input tag specifies a file that needs to be copied to the execution directory before the test method can run. An optional `<line>` tag can be placed in the `<input>` tag to have it run in constant-input mode. When a test runs in constant-input mode, the main test to be executed is repeated for each line in the input file. The values of the `<global>` variables and regular parameters are updated using the information in the [line template](https://github.com/rosenbrockc/fortpy/wiki/File-Comparison-Across-Versions#body-section), which follows the same format as used by the input/output templates.
+
+*IMPORTANT*: if you run a test in constant input mode:
+1. When multiple `<input>` tags in the same test have `<line>` templates, all the files must have the _same number of lines_ or the test will not run.
+2. If a `<prereq>` also needs to be run for each line in the `<input>` file, it must have the `repeats="true"` attribute or it will only get run once.
+3. If multiple test cases need to be run in constant input mode, you will need to create multiple `<test>` tags; you can't just use the _cases_ attribute on the `<test>` tag.
+
+The following attributes have meaning on an `<input>` tag:
+
+- **_folder_** is the path relative to the code root to the folder that houses the input _file_.
+- **_file_** is the name of the file inside of _folder_. If you are not running in constant-input mode, you can use '{}' to represent the case identifier from the _cases_ attribute of the `<test>` tag for running multiple tests of the same type.
+- **_rename_** is a new name to give the file when it is copied over to the execution folder. This attribute is strongly encouraged when the test is running in cases-mode.
+
 ### `<output>` Tag
+
+In order to validate the results of a unit test, the framework needs model output files to validate against. You can specify multiple model outputs using `<output>` tags inside of the `<test>` tag. The presence of an `<output>` tag alone will *not* run any comparisons. Rather, `<output>` tags have _identifier_ attributes that are referenced by other entities in the `<test>` group (e.g. `<target>`) which specify what to test and how to run the test. `<output>` only specifies the location of the _data_ to use for the comparisons.
+
+
 
 ### `<target>` Tag
 
-- **_compare_** a "?"-separated list of model output files/values that the execution output should be
-compared to. The order of the elements should match the order in _target_. "?" is used because it is one of
-two characters in python that throw unconditional errors, so they won't interfere with code evaluation of values.
-    - If the model output is a file, the name should start with "./", where . represents the path specified
-    in _comparepath_. The file name is treated as part of a format string and python's `.format()`
-    will be called on the text using the case identifier as the parameter. If no cases are specified, any
-    format braces will be treated as part of the file name.
-    - If the model output is a value, it should be entered as it would in a python console. Python's
-    `eval()` is used to interpret the code.
-- **_comparepath_** specifies the path, _relative to the code folder_ from which model output
-files will be retrieved (i.e. the . represents the folder where the .f90 files are stored).
-- **_generator_** specifies the name of a subroutine that should be called in order to generate the
-output file for comparison. The subroutine is called as-is, any parameters it needs should be specified
-here in the attribute. If those parameters don't exist as part of automatic matching, they should be declare
-using `<global>` tags in the testing group.
-- **_mode_** specifies the comparison mode to use from the compare template. If not specified, the mode
-"default" will be used. To understand how comparison modes work, see that section of the documentation.
-- **_rename_** a comma-separated list of new names for the input files. For example, if the input
-files in the sources folder are "input1, input2, input3" for cases 1, 2 and 3 but the program expects a file
-with the name of "input", you can specify that it should be renamed to input using this attribute. If one
-file doesn't need to be renamed, but others do, specify the same name for that file. In other words, there
-must be a matching entry _for each_ file in _sources_ if the attribute is specified.
-- **_runtime_** specifies a tolerance on how long the unit test should take to run. Specify a range
-like "3-10m" where m = minutes and h = hours. The runtime attribute doesn't support runtimes longer than 24
-hours. A unit test shouldn't take that long!
-- **_sourcepath_** specifies the path to the input files _relative to the code folder_.
-- **_sources_** a comma-separated list of input files that the unit tests needs to run. These names
-follow the same conventions as the _compare_ file names. They will be processed with `.format()`
-and the case identifier (if specified). The source files should be in the _sourcepath_ directory.
-- **_target_** a comma-separated list of names of output files or program variables whose values
-need to be checked for consistency after the program has executed.
-    - If the target is a file, it must start with "./" where . is represents the path to the folder
-    that the program was executed in.
-    - If the target is a variable name (includes derived type members) its value will be written to
-    a file by the fortpy module that is automatically included in compilation by the framework. It may
-    be compared to a hard-coded value or another file specified in _compare_. If the variable is
-    a derived type, it should have a public member-procedure called `test\_output_(_filename_)`
-    that saves its representation for testing purposes to the filename specified. Filenames have type
-    `character(80)`.
-- **_template_** a comma-separated list of XML template filenames to use for comparing the model
-outputs to those generated by the executable.
 
 ## `<prereq>` Tag
 
