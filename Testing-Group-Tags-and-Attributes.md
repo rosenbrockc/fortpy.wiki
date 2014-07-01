@@ -7,7 +7,8 @@ Return to the [Unit Testing Main Page](https://github.com/rosenbrockc/fortpy/wik
 The global tag gives definition and initialization information for those variables that will be declared as variables in the fortran program. Since the context of the program is a parent to all methods contexts called from the program, we call them "global" variables.
 
 ```xml
-<global name="dFull" type="real(dp)" modifiers="pointer" default="> null()" dimensions=":,:" />
+<global name="dFull" type="real(dp)" modifiers="pointer" 
+        default="> null()" dimensions=":,:" />
 ```
 
 - **_default_** specifies the default value to assign to the variable as part of initialization. Can be the name of an existing variable or a valid fortran function. The contents of the attribute will be pasted directly into the program after the "=", e.g. `int i =[default]`. Any spaces etc. that need to appear after the equals should be in the attribute.
