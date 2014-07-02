@@ -20,3 +20,20 @@ To specify the location of a module with a non-standard file name, add a `<map>`
 - **_module_** is the name of the module referenced in `use` statements.
 - **_file_** is the name of the file (no folder paths necessary) that houses the module definition.
 
+## `<ssh>` Tag
+
+Often, code is edited and executed on a remote server (e.g. supercomputer) via SSH. In emacs, for example, files can be edited directly using tramp. Since the file is copied via SCP, the other files in its remote folder can't be accessed conventionally for intellisense support. In this case, Fortpy can still provide isense support by copying files over SCP in the background, and parsing them as usual. A file caching feature means that network copies only happen when code files change. The `<ssh>` tag specifies SSH server settings and provides an additional `<codes>` tag for the file system configuration on the remote server. The `<codes>` tag is identical to the one described above. A `<mappings>` tag may also be included for module mappings on the remote server. Server settings are specified with a `<server>` tag.
+
+- **_name_** is the FQDN of the remote server that accepts SSH connections.
+- **_username_** is the name of the user to use for authentication.
+- **_pkey_** is the path to a private key file to use for authentication so that a password doesn't need to be requested each time an SSH connection is created or a copy is performed.
+
+## `<isense>` Tag
+
+The auto-completion suggestions are customizable using an `<isense>` tag. Since the documentation standard uses XML, a developer can create their own tags and attributes when documenting code. The Fortpy parsers will extract these and associate them with the correct code elements. When suggestions are provided in real-time by Fortpy, the content can be changed dynamically using settings in this section.
+
+### `<builtin>` Tag
+
+Fortpy provides signature completion and function name/parameter suggestions for the built-in fortran functions.
+
+- **_uppercase_** specifies whether the function name suggestions should be given in uppercase. Unless `uppercase="true"`, the suggestions are given in lowercase.
