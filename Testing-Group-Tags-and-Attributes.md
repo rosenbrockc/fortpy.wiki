@@ -20,7 +20,7 @@ The global tag gives definition and initialization information for those variabl
 
 ## `<assignment>` Tag
 
-The instance tag allows the values of variables to be changed between calls to pre-requisite/dependency methods and the actual executable being tested. The variable's value can be changed via direct assignment or a call to one of its methods if it is a fortran class. The following example would not be found in a real application, but shows all of the possible tags and attributes allowed inside of `<assignment>` tags.
+The `<assignment>` tag allows the values of variables to be changed between calls to pre-requisite/dependency methods and the actual executable being tested. The variable's value can be changed via direct assignment or a call to one of its methods if it is a fortran class. The following example would not be found in a real application, but shows all of the possible tags and attributes allowed inside of `<assignment>` tags.
 
 ```xml
   <assignment name="platTyp" value="identifier" allocate="true">
