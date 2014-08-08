@@ -35,6 +35,7 @@ The `<assignment>` tag allows the values of variables to be changed between call
     <value identifier="functionvalue" function="SIN(pi)" />
     <value identifier="embeddedmethod" embedded="embedded(params)" paramlist="a,b,c" 
            prereqs="true" />
+    <value identifier="const_with_allocate" constant="1" allocate="size(arr, 1), 3" />
   </assignment>
 ```
 
@@ -79,6 +80,7 @@ The other attributes mentioned in the usage scenarios above are described now:
 - **_file_** the name of the source file in _folder_ to use for the variable's value. The file should contain only values. If the variable is a 2D array, the number of values in each row must be the same.
 - **_rename_** is used to change the name of the _file_ when it is copied to the execution directory.
 - **_function_** specifies the name *and* call list of a function to use for setting the value. The attribute's value must be valid Fortran code for the given context.
+- **_allocate_** specifies the dimensions that an allocatable variable should be initialized to before assigning its value to a _constant_ or _function_. If _allocate_ is not specified, `fortpy` assumes that the variable is ready to assign a value to.
 
 ## `<mapping>` Tag
 
