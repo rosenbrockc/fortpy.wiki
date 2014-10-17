@@ -23,7 +23,7 @@ The global tag gives definition and initialization information for those variabl
 The `<assignment>` tag allows the values of variables to be changed between calls to pre-requisite/dependency methods and the actual executable being tested. The variable's value can be changed via direct assignment or a call to one of its methods if it is a fortran class. The following example would not be found in a real application, but shows all of the possible tags and attributes allowed inside of `<assignment>` tags.
 
 ```xml
-  <assignment name="platTyp" value="identifier" allocate="true">
+  <assignment name="platTyp" part="1-3" value="identifier" allocate="true">
     <conditionals>
       <if condition="LatDim==3" value="bulkconstant" />
       <elseif condition="LatDim==2" value="surfconstant" />
@@ -42,6 +42,7 @@ The `<assignment>` tag allows the values of variables to be changed between call
 As you can see in the example, the `<assignment>` tag only has three possible attributes:
 
 - **_name_** |required| the name of the variable that needs to have its value changed.
+- **_part_** if the variable having a value assigned is an array, _part_ allows specific items within the array to have their value set independently. The value can be assigned by any of the `<value>` tags described below except the file tag.
 - **_value_** if the variable will have its value set directly (i.e. not with a `<conditional>` block), set _value_ to be the identifier of one of the nested `<value>` tags.
 - **_allocate_** is either "true" or "false". By default, a variable with modifier `allocatable` will be allocated by the framework as part of this `<assignment>`. If another subroutine or `<prereq>` will allocate the variable, set `allocate="false"` to prevent run-time reallocation errors.
 
