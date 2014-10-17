@@ -42,7 +42,7 @@ The `<assignment>` tag allows the values of variables to be changed between call
 As you can see in the example, the `<assignment>` tag only has three possible attributes:
 
 - **_name_** |required| the name of the variable that needs to have its value changed.
-- **_part_** if the variable having a value assigned is an array, _part_ allows specific items within the array to have their value set independently. The value can be assigned by any of the `<value>` tags described below except the file tag.
+- **_part_** if the variable having a value assigned is an array, _part_ allows specific items within the array to have their value set independently. The value can be assigned by any of the `<value>` tags described below except the file tag. If a range of items need to be assigned to the same value, use `part="all"` or a pair of integers from start to end value. This generates a loop over the possible value that need to be assigned.
 - **_value_** if the variable will have its value set directly (i.e. not with a `<conditional>` block), set _value_ to be the identifier of one of the nested `<value>` tags.
 - **_allocate_** is either "true" or "false". By default, a variable with modifier `allocatable` will be allocated by the framework as part of this `<assignment>`. If another subroutine or `<prereq>` will allocate the variable, set `allocate="false"` to prevent run-time reallocation errors.
 
