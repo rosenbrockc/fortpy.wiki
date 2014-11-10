@@ -160,6 +160,7 @@ A test will not perform any comparisons unless a `<target>` tag is specified. Th
 - **_varfile_** if a variable name is specified as the target, Fortpy automatically saves its value to a file for comparison after the executable terminates. This attribute controls the name of that file. If unspecified, the default name is `name.fortpy` where "name" is the _name_ of the variable.
 - **_generator_** if the variable specified by _name_ needs to be saved in a special, non-standard way, this attribute specifies the name of a `subroutine` to call. Unless _varfile_ is set, the subroutine is called with only a single parameter, the name of the variable to save; it should create the file etc. internally. If _varfile_ is specified, it is passed in as a second parameter.
 - **_when_** is one of ('begin', 'each', 'end') and specifies how often the target variable should be saved. 'Begin' saves the value of the variable _before_ the main method has run. 'Each' saves the value of the variable directly after each call to the main method. 'End' saves the variable value once right before the executable terminates. By "saves the variable" we mean that either _generator_ gets called *or* the generic Fortpy saving process is called to save the variable to _varfile_.
+- **_member_** specifies the name of a variable declared as a member of a derived type. That variable's value will be saved to the _varfile_ and used for comparison.
 
 ## `<prereq>` Tag
 
