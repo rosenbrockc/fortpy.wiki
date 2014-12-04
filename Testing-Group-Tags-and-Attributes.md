@@ -139,7 +139,7 @@ The following attributes describe a `<test>`:
 - **_identifier_** uniquely describes the test within the context of the `module.method` being tested. This identifier is used internally and as the name of the executable that gets generated.
 - **_description_** is included in the `<summary>` tag of the *.f90 `PROGRAM` that gets generated.
 - **_cases_** a list of identifiers to specify multiple executions of this test. The _file_
-attributes of both `<input>` and `<output>` tags are formatted using each case value in turn for multiple executions. A separate execution folder gets created for each case in the main tests folder.
+attributes of both `<input>` and `<output>` tags are formatted using each case value in turn for multiple executions. A separate execution folder gets created for each case in the main tests folder. You can specify multiple test cases using a range in square brackets. For example, `cr[0-3],00[1-4]` is equivalent to `cr0,cr1,cr2,cr3,001,002,003,004`. You can mix ranges and single values and also use text after the range, as in `standard.a[0-25]n`.
 - **_timed_** can be either "true" or "false". If "true", the execution time of the main method being unit tested is accumulated for each time it is run and reported along with the accuracy at the end of the test.
 
 ### `<input>` Tag
