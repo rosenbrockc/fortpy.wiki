@@ -23,7 +23,7 @@ The global tag gives definition and initialization information for those variabl
 The `<assignment>` tag allows the values of variables to be changed between calls to pre-requisite/dependency methods and the actual executable being tested. The variable's value can be changed via direct assignment or a call to one of its methods if it is a fortran class. The following example would not be found in a real application, but shows all of the possible tags and attributes allowed inside of `<assignment>` tags.
 
 ```xml
-  <assignment name="platTyp" part="1-3" value="identifier" allocate="true">
+  <assignment name="platTyp" part="1-3" value="identifier" allocate="true" constant="1">
     <conditionals>
       <if condition="LatDim==3" value="bulkconstant" />
       <elseif condition="LatDim==2" value="surfconstant" />
@@ -45,6 +45,7 @@ As you can see in the example, the `<assignment>` tag only has three possible at
 - **_name_** |required| the name of the variable that needs to have its value changed.
 - **_value_** if the variable will have its value set directly (i.e. not with a `<conditional>` block), set _value_ to be the identifier of one of the nested `<value>` tags. You can leave this attribute off if you only want a variable to be allocated.
 - **_allocate_** is either "true" or "false" or the specific dimensions to allocate with. By default, a variable with modifier `allocatable` will be allocated by the framework as part of this `<assignment>`. If another subroutine or `<prereq>` will allocate the variable, set `allocate="false"` to prevent run-time reallocation errors. When the value is "true", _no dimensions_ are passed to the allocate command; this works for derived-type variables with type pointer. Otherwise, it should be left out or specified explicitly.
+- **_constant_** specifies a constant value to assign to a variable. This is a shorthand for specifying a `<value identifier="constant" constant="your_value" />` and setting this tag's _value_ attribute to "constant".
 
 The rest of the information needed to set the variable's value is in a `<conditionals>` block or a `<value>` or `<part>` tag. A `<value>` tag or `<part>` tag is _always_ required when a value is assigned.
 
