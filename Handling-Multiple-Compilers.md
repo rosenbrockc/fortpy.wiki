@@ -20,6 +20,12 @@ This is an example of the new `compilers.xml` file. It specifies names, keys and
 - **_name_** for the `-compiler` argument of `runtests.py`. Change that argument to accept a string. If the string is `*`, then run the unit tests separately _for every compiler_ in the `compilers.xml` file. Otherwise, only run those compilers whose names match the string given.
 - **_default_** if `-compiler` is run _without_ specifying a string, this is the compiler that would be used by default. If none of the compilers in the file have this attribute, the first one listed is used.
 
+The path to this file should be specified using the following tag, added to the [global fortpy configuration file](https://github.com/rosenbrockc/fortpy/wiki/Fortpy-Global-Configuration).
+
+```xml
+  <compilers>~/codes/fortpy-dist/fortpy/compilers.xml</compilers>
+```
+
 To have fortpy test the code against all the compilers listed in `compilers.xml`, `runtests.py` will be executed exactly as before; the only change is that `-compilers "*"` would be added as an option.
 
 ## Differing Input Files
