@@ -48,3 +48,7 @@ When the tests are run with `-compilers "*"` using `runtests.py`, fortpy will cr
 - `module.random.i15`: a copy of `module.random`, but compiled with ifort instead.
 
 The unit tests are executed in each respective directory.
+
+## Compiler Families
+
+In addition to modifying the input file names by compiler (using the `[c]` field), fortpy also supports replacing compiler _families_ using the field `[f]`. If the compiler is a `gfortran` compiler version, the family key is `g`; for `ifort`, the family character is `i`. A file name such as `randseed.[f].in.{}` from the example above would become `randseed.g.in.1` and `randseed.i.in.1`. The replacement only takes place for file names.
