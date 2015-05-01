@@ -11,6 +11,7 @@ This is an example of the new `compilers.xml` file. It specifies names, keys and
 <compilers>
   <compiler path="/usr/local/bin/gfortran" key="g49" name="gfortran49"
 	    default="true" />
+  <compiler path="/usr/local/bin/ifort" key="i15" name="ifort15" />
 </compilers>
 ```
 
@@ -23,4 +24,21 @@ To have fortpy test the code against all the compilers listed in `compilers.xml`
 
 ## Differing Input Files
 
-As described in the introduction, if different compilers/compiler families need different versions of input/output files, these can be specified 
+As described in the introduction, if different compilers/compiler families need different versions of input/output files, these can be specified by including the compiler _key_ in the file name. When the input/output file is specified in the unit testing XML file, include `[c]` in the file name at the location where the compiler key should be inserted. As an example, consider the following `<input>` tag from a testing group:
+
+```xml
+<test identifier="random" description="Example of random seed with multiple compilers"
+      cases="1, 2" timed="true">
+   <input folder="./tests" file="randseed.[c].in.{}" rename="randseed.in" />
+</test>
+```
+
+Now, suppose that I have the compilers as specified in the example `compilers.xml` file above. Then, inside the `tests` folder, I expect to find four files: `randseed.g49.in.1`, `randseed.g49.in.2`, `randseed.i15.in.1`, and `randseed.i15.in.2`. When these input files are copied to the execution directory, they will all be renamed to `randseed.in` so that the code can reference only a single file name, independent of the compiler.
+
+When the tests are run with `-compilers "*"` using `runtests.py`, fortpy will create three directories:
+
+- `module.random`: a clean copy of all the dependencies and make files needed for the compilation.
+- `module.random.g49`: a copy of `module.random` which gets compiled with the `gfortran` compiler.
+- `module.random.i15`: a copy of `module.random`, but compiled with ifort instead.
+
+The unit tests are executed in each respective directory.
