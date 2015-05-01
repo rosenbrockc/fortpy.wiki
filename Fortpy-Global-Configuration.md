@@ -2,6 +2,10 @@
 
 Global configuration for all of Fortpy is stored in the `config.xml` file. Look at the [example file](https://github.com/rosenbrockc/fortpy/blob/master/fortpy/config.xml) showing most of the settings currently implemented.
 
+## `<compilers>` Tag
+
+Specifies the path to the `compilers.xml` file that lists the compilers available on the local system and which ones to use. The path should be included in the inner-XML of the tag. See [handling multiple compilers](https://github.com/rosenbrockc/fortpy/wiki/Handling-Multiple-Compilers) for more details.
+
 ## `<codes>` Tag
 
 When developing real-life codes, new libraries are often compiled with several other code bases that exist in different folders. By default, Fortpy will add all the files in the _same_ folder as the one being edited to the parser. When files are added to the parser, their contents become available to the intellisense feature. However, any modules referenced outside of the current folder will not be parsed unless they are specified in a `<codes>` tag.
