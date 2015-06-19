@@ -93,7 +93,7 @@ The other attributes mentioned in the usage scenarios above are described now:
 - **_rename_** is used to change the name of the _file_ when it is copied to the execution directory.
 - **_function_** specifies the name *and* call list of a function to use for setting the value. The attribute's value must be valid Fortran code for the given context.
 - **_allocate_** specifies the dimensions that an allocatable variable should be initialized to before assigning its value to a _constant_ or _function_. If _allocate_ is not specified, `fortpy` assumes that the variable is ready to assign a value to.
-- **_suffix_** for wildcard filenames that get used in _ragged_ and `<part>` assignments, this attribute overrides the default behavior of fortpy in generating the suffixes used for filenames. Normally, the loop variables are just period joined based on how many loops deep the value assignment is: for two nested loops you would get `$1.$2`. You can specify any combination of `$i` (period-joined). The files should then be named `file.#1.#2.{case}` for input (where #1 would be the value that loop variable $i has during its iterations).
+- **_suffix_** for wildcard filenames that get used in _ragged_ and `<part>` assignments, this attribute overrides the default behavior of fortpy in generating the suffixes used for filenames. Normally, the loop variables are just period joined based on how many loops deep the value assignment is: for two nested loops you would get `$1.$2`. You can specify any combination of `$i` (period-joined). The files should then be named `file.#1.#2.{case}` for input (where `#1` would be the value that loop variable `$i` has during its iterations).
 
 ### `<part>` Tag
 
