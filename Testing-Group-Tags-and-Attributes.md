@@ -182,6 +182,8 @@ These attributes have meaning on an `<output>` tag:
 - **_mode_** specifies the comparison mode/strictness for the output file comparisons. If not specified, it has the value "default".
 - **_value_** if the comparison is between a variable and a _constant_ value, specify that constant value here. The value can be any valid _python_ code and will be interpreted using `eval()` before its value is compared with the variable.
 - **_tolerance_** for finite precision calculations and comparisons, as long as the ratio of output to model values are within this percent, the test still passes. E.g. if tolerance=0.8, then a ratio of 0.92 is considered equivalent to 1.
+- **_autoclass_** for variables that have user-derived types, fortpy can save the state of the variable automatically using _autoclass_. For `<output>` it specifies that the folder specified in _folder_ contains model files for **all** of the members of the derived types. Fortpy compares each of the files one-by-one and averages the percent error.
+- **_actolerance_** specifies the minimum common match that any _individual_ file can have when running in auto-class mode. Any files comparisons that fall below this threshold are considered failures.
 
 ### `<target>` Tag
 
@@ -193,6 +195,15 @@ A test will not perform any comparisons unless a `<target>` tag is specified. Th
 - **_generator_** if the variable specified by _name_ needs to be saved in a special, non-standard way, this attribute specifies the name of a `subroutine` to call. Unless _varfile_ is set, the subroutine is called with only a single parameter, the name of the variable to save; it should create the file etc. internally. If _varfile_ is specified, it is passed in as a second parameter.
 - **_when_** is one of ('begin', 'each', 'end') and specifies how often the target variable should be saved. 'Begin' saves the value of the variable _before_ the main method has run. 'Each' saves the value of the variable directly after each call to the main method. 'End' saves the variable value once right before the executable terminates. By "saves the variable" we mean that either _generator_ gets called *or* the generic Fortpy saving process is called to save the variable to _varfile_.
 - **_member_** specifies the name of a variable declared as a member of a derived type. That variable's value will be saved to the _varfile_ and used for comparison.
+- **_autoclass_** tells fortpy to save the state of a variable with user-derived type automatically. See the next section on auto-class mode.
+
+### Auto-class Mode
+
+For complicated user-derived types (and arrays of those types) an inordinate number of `<target>` and `<outcome>` tags would need to be specified to handle each member, especially if those members are also arrays of user-derived types. Auto-class mode saves the state of a user-derived type variable to a _folder_ (having the name of the variable by default). Each member of the type has its value saved in a separate file.
+
+This is accomplished by iterating recursively through each member. If the member's type is simple (i.e. a built-in type), then it is saved to a single file using `pysave` (no matter its dimension). If it is a user-derived type, then each of its members is examined. For arrays of user-derived type variables, `do` loops are constructed and a file is created for each element of the array, with its position in the array included in the file name. 
+
+Example (see issue #59 for a more complete explanation): suppose I have a 2D array variable `type(custom) :: var2d(:,:)` of a user-type with member `nl`; then, `_.1.2.nl` would represent `var2d(1,2)%nl`.
 
 ## `<prereq>` Tag
 
