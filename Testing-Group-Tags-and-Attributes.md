@@ -210,7 +210,11 @@ Example (see issue #59 for a more complete explanation): suppose I have a 2D arr
 
 In order for the auto-class to be `auto-` the files need to be named in a special way. Here are the conventions:
 
-- Each file name must start with `_`, which represents the variable 
+- Each file name must start with `_`, which represents the variable being auto-classed from folder.
+- If any user-derived type variable is an array of custom types, the name of the variable will be followed by a period-separated list describing the position of the data in the parent array.
+- If the user-derived type's member is a built-in fortran type, it's _lower case_ name is just appended.
+
+The tree of variable names and array slices are `-` separated. See the `./tests/model/autoclass/c.*` folders for a specific example. The accompanying fortran user types are in `./tests/unittests/autoclass.f90` and the XML specification showing the auto-class feature is at `./tests/unittests/autoclass.xml`.
 
 ## `<prereq>` Tag
 
