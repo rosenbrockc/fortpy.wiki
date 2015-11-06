@@ -45,6 +45,10 @@ initializes them based on the directives in the testing group. Any executable de
 Results of comparing the output files to the model output files are saved to a `filename.results`
 file in the test directory.
 
+### `<globals>` Tag
+
+It is often the case that many unit tests in a module access the same files (for example random seeds). This leads to a lot of duplication in the `<group>` and `<test>` tags for each subroutine being unit tested. The `<globals>` tag allows tags and attributes to be accessible by _any_ unit test in the same XML file. For background information, see [Simplifying Unit Testing XML](https://github.com/rosenbrockc/fortpy/issues/73).
+
 ### Testing Groups as Decorators
 
 The heart of all unit testing is the `<group>` tag with attribute `purpose="testing"`. Any subroutines/functions without a testing group (i.e. the group tag with purpose set to testing) are ignored by the unit test generator.
