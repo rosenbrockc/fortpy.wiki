@@ -134,7 +134,8 @@ setup, cases can be specified to ease implementation. You can specify multiple `
 ```xml
      <test identifier="original" runchecks="true" execute="true"
            description="Original enumerations tests of basic structures"
-           cases="001, 002, 003, 004, 005, 006" timed="true" inputs="struct_enum" >
+           cases="001, 002, 003, 004, 005, 006" timed="true" 
+           inputs="struct_enum" globals="^seed; verbose" assignments="^seed">
 	<input folder="./tests" file="struct_enum.in.{}" rename="struct_enum.in" />
 	<output folder="./tests" file="struct_enum.out.{}" template="struct_enum.out.xml"
 		identifier="struct_enum.out" />
@@ -151,7 +152,9 @@ The following attributes describe a `<test>`:
 - **_cases_** a list of identifiers to specify multiple executions of this test. The _file_
 attributes of both `<input>` and `<output>` tags are formatted using each case value in turn for multiple executions. A separate execution folder gets created for each case in the main tests folder. You can specify multiple test cases using a range in square brackets. For example, `cr[0-3],00[1-4]` is equivalent to `cr0,cr1,cr2,cr3,001,002,003,004`. You can mix ranges and single values and also use text after the range, as in `standard.a[0-25]n`.
 - **_timed_** can be either "true" or "false". If "true", the execution time of the main method being unit tested is accumulated for each time it is run and reported along with the accuracy at the end of the test.
-- **_inputs_** a `;`-separated list of identifiers from the `<global>` tag in the XML file to copy as children of the `<test>` tag.
+- **_inputs_** a `;`-separated list of `<input>` tag identifiers from the `<global>` tag in the XML file to copy as children of the `<test>` tag. Since this attribute only looks at `<global>` tags of type `<input>`, the `global:` prefix is not required for the identifiers. If the identifier starts with `^`, then the global tag is inserted at the start of the containing tag's sub-element list instead of being appended.
+- **_globals_** as for _inputs_, a `;`-separated list of `<global>` tag identifiers from the `<global>` tag in the XML file to copy as children. See also the note on that attribute about `^`.
+- **_assignments_** as for _inputs_, a `;`-separated list of `<assignment>` tag identifiers from the `<global>` tag in the XML file to copy as children. See also the note on that attribute about `^`.
 
 ### `<input>` Tag
 
