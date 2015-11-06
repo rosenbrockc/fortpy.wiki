@@ -2,6 +2,15 @@
 
 Return to the [Unit Testing Main Page](https://github.com/rosenbrockc/fortpy/wiki/Unit-Testing-Package)
 
+## `<group>` Tag Attributes
+
+The `<group>` tag with `purpose="testing"` can have any of the following tags: `<test>`, `<global>`, `<assignment>`, `<mapping>`, `<prereq>`, `<target>`. When these tags are at the `<group>` level, they apply to _all_ unit `<test>`s defined within the group. In addition to child XML tags, `<group>` can also have these attributes, which reference relevant tags in the `<globals>` section of the XML file.
+
+- **_inputs_** a `;`-separated list of `<input>` tag identifiers from the `<globals>` tag in the XML file to copy as children of the `<test>` tag. Since this attribute only looks at `<globals>` tags of type `<input>`, the `global:` prefix is not required for the identifiers. If the identifier starts with `^`, then the tag is inserted at the start of the containing tag's sub-element list instead of being appended.
+- **_globals_** as for _inputs_, a `;`-separated list of `<global>` tag identifiers from the `<globals>` tag in the XML file to copy as children. See also the note on that attribute about `^`.
+- **_assignments_** as for _inputs_, a `;`-separated list of `<assignment>` tag identifiers from the `<globals>` tag in the XML file to copy as children. See also the note on that attribute about `^`.
+- **_mappings_** as for _inputs_, a `;`-separated list of `<mapping>` tag identifiers from the `<globals>` tag in the XML file to copy as children. See also the note on that attribute about `^`.
+
 ## `<global>` Tag
 
 The global tag gives definition and initialization information for those variables that will be declared as variables in the fortran program. Since the context of the program is a parent to all methods contexts called from the program, we call them "global" variables.
@@ -152,9 +161,10 @@ The following attributes describe a `<test>`:
 - **_cases_** a list of identifiers to specify multiple executions of this test. The _file_
 attributes of both `<input>` and `<output>` tags are formatted using each case value in turn for multiple executions. A separate execution folder gets created for each case in the main tests folder. You can specify multiple test cases using a range in square brackets. For example, `cr[0-3],00[1-4]` is equivalent to `cr0,cr1,cr2,cr3,001,002,003,004`. You can mix ranges and single values and also use text after the range, as in `standard.a[0-25]n`.
 - **_timed_** can be either "true" or "false". If "true", the execution time of the main method being unit tested is accumulated for each time it is run and reported along with the accuracy at the end of the test.
-- **_inputs_** a `;`-separated list of `<input>` tag identifiers from the `<global>` tag in the XML file to copy as children of the `<test>` tag. Since this attribute only looks at `<global>` tags of type `<input>`, the `global:` prefix is not required for the identifiers. If the identifier starts with `^`, then the global tag is inserted at the start of the containing tag's sub-element list instead of being appended.
-- **_globals_** as for _inputs_, a `;`-separated list of `<global>` tag identifiers from the `<global>` tag in the XML file to copy as children. See also the note on that attribute about `^`.
-- **_assignments_** as for _inputs_, a `;`-separated list of `<assignment>` tag identifiers from the `<global>` tag in the XML file to copy as children. See also the note on that attribute about `^`.
+- **_inputs_** a `;`-separated list of `<input>` tag identifiers from the `<globals>` tag in the XML file to copy as children of the `<test>` tag. Since this attribute only looks at `<globals>` tags of type `<input>`, the `global:` prefix is not required for the identifiers. If the identifier starts with `^`, then the tag is inserted at the start of the containing tag's sub-element list instead of being appended.
+- **_globals_** as for _inputs_, a `;`-separated list of `<global>` tag identifiers from the `<globals>` tag in the XML file to copy as children. See also the note on that attribute about `^`.
+- **_assignments_** as for _inputs_, a `;`-separated list of `<assignment>` tag identifiers from the `<globals>` tag in the XML file to copy as children. See also the note on that attribute about `^`.
+- **_mappings_** as for _inputs_, a `;`-separated list of `<mapping>` tag identifiers from the `<globals>` tag in the XML file to copy as children. See also the note on that attribute about `^`.
 
 ### `<input>` Tag
 
