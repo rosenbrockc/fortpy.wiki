@@ -61,12 +61,15 @@ there are a variable number of items in the line, use "*". When "*" is used, __a
 remaining items on the line are extracted using the type associated with "*" in the list.
 There needs to be a one-to-one correspondence between _type_ and _values_.
 - **_versions_** specifies which output file versions have this line.
-- **_store_** instructs the framework to make a value from the line available
+- **_store_** instructs the framework to make value(s) from the line available
 globally to any `<lines>` that appear after it. The format is `name=$` where `$` represents
 the list of values extracted from the line. The expression on the RHS of "=" can be any valid
 python expression. It will be evaluated using `eval()` after replacing all `$` with the
 name of the list containing the values; e.g. `nclusters=$[0]-1` will take the first value
-of the line, subtract 1 and store it in a variable called "nclusters" for use by other `<lines>`.
+of the line, subtract 1 and store it in a variable called "nclusters" for use by other `<lines>`. 
+Since the `=` is used to name the variable-value pair, the equal operator from python can be accessed
+using `operator.eq` as in `conc=(True if operator.eq($[0].lower(), 't') else False)`. For multiple
+stored values from a single line, use a `;`-separated list.
 
 When _store_ appears in the `<preamble>` the values it stores are available to
 any `<lines>` in the preamble and `<body>`. When it appears on a `<line>`
@@ -76,6 +79,10 @@ body element iteration.
 The following attributes only appear in `<lines>`. The lines tag is almost identical
 to `<line>` except that it repeats _count_ times. The alternative would be to
 have _count_ identical `<line>` elements in a row in the template.
+
+- **_count_** specifies how many times to repeat the line template (can be zero in which case
+the line template is not used). The value can be the name of a variable, a constant integer or
+any valid python code, as in `$(knary if conc else 0)`.
 
 ## `<body>` Section
 
