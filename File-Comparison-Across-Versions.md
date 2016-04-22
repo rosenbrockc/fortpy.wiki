@@ -62,10 +62,10 @@ remaining items on the line are extracted using the type associated with "*" in 
 There needs to be a one-to-one correspondence between _type_ and _values_.
 - **_versions_** specifies which output file versions have this line.
 - **_store_** instructs the framework to make a value from the line available
-globally to any **<lines>_ that appear after it. The format is `name=$` where `$` represents
+globally to any `<lines>` that appear after it. The format is `name=$` where `$` represents
 the list of values extracted from the line. The expression on the RHS of "=" can be any valid
 python expression. It will be evaluated using `eval()` after replacing all `$` with the
-name of the list containing the values; e.g. `nclusters=\$[0]-1` will take the first value
+name of the list containing the values; e.g. `nclusters=$[0]-1` will take the first value
 of the line, subtract 1 and store it in a variable called "nclusters" for use by other `<lines>`.
 
 When _store_ appears in the `<preamble>` the values it stores are available to
